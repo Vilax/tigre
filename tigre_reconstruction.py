@@ -28,9 +28,9 @@ import sys
 import os
 import argparse
 import mrcfile
-from transforms import applyTorchTransforms
+from utils.transforms import applyTorchTransforms
 from emtable import Table
-from io_utils import readTltFile, readTiltSeries, readXf
+from utils.io_utils import readTltFile, readTiltSeries, readXf
 
 import numpy as np
 import torch
