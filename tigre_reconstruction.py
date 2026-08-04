@@ -202,7 +202,7 @@ class TomogramReconstruction:
         if self.method == 'asdpocs':
             self.iterations = args.iter if args.iter is not None else 30
 
-        if self.method in ('lsmr', 'asdpocs', 'osasdpocs'):
+        if self.method in ('lsmr', 'asdpocs', 'osasdpocs', 'awasdpocs'):
             self.lmbda = args.lmbda if args.lmbda is not None else 1.0
 
         if self.method in ('asdpocs', 'osasdpocs', 'awasdpocs'):
@@ -221,6 +221,8 @@ class TomogramReconstruction:
 
         if self.method == 'awasdpocs':
             self.blocksize = args.blocksize if args.blocksize is not None else 20
+            self.iterations = args.iter      if args.iter      is not None else 20
+
 
         if self.method == 'irntvcgls':
             self.lmbda       = args.lmbda if args.lmbda is not None else 5.0
@@ -284,8 +286,6 @@ class TomogramReconstruction:
         ts, self.xdim, self.ydim = readTiltSeries(self.fnTs, normalizeTis=self.normalizeTi)
 
         device = self.gpuId or ("cuda" if torch.cuda.is_available() else "cpu")
-
-        print(os.path.splitext(self.fnAngles)[1])
 
         tiltAngles = []
         rotAngles  = []
