@@ -252,14 +252,9 @@ class TomogramReconstruction:
 
 
     def fixFilter(self, candidate, method):
-        if method == 'fdk':
-            listFilters = ["ram_lak", "shepp_logan", "cosine", "hamming", "hann"]
-            if '-' in candidate:
-                candidate = candidate.replace('-', '_')
-        elif method == 'fbp':
-            listFilters = ["ram-lak", "shepp-logan", "cosine", "hamming", "hann"]
-            if '_' in candidate:
-                candidate = candidate.replace('_', '-')
+        listFilters = ["ram_lak", "shepp_logan", "cosine", "hamming", "hann"]
+        if '-' in candidate:
+            candidate = candidate.replace('-', '_')
         else:
             raise Exception('The selected filter presents a problem, please check the --filter')
         return candidate, listFilters
@@ -272,6 +267,7 @@ class TomogramReconstruction:
         else:
             raise Exception('The selected filter does not exist, please check the --filter flag')
         print(self.filterToApply)
+
 
 
     def getGPUs(self):
