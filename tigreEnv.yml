@@ -105,4 +105,4 @@ dependencies:
     - pillow==12.2.0
     - sympy==1.13.1
     - tqdm==4.67.3
-    - pytests==9.1.1
+    - pytest==9.1.1
