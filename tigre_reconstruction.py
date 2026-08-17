@@ -255,7 +255,7 @@ class TomogramReconstruction:
         listFilters = ["ram_lak", "shepp_logan", "cosine", "hamming", "hann"]
         if '-' in candidate:
             candidate = candidate.replace('-', '_')
-        else:
+        if not (candidate in listFilters):
             raise Exception('The selected filter presents a problem, please check the --filter')
         return candidate, listFilters
 
@@ -300,39 +300,7 @@ class TomogramReconstruction:
             matrices2x2 = np.stack([m for m, _ in transforms])
             rotAngles = np.stack([np.arctan2(m2d[0, 0], -m2d[0, 1]) for m2d in matrices2x2])
             offSets = np.stack([t for _, t in transforms])
-        # else:
-        #     mdFile = os.path.expanduser(self.fnAngles)
-        #     table = Table(fileName=mdFile, tableName='perframe_bfactors')
 
-        #     for row in table:
-
-        #         tilt = row.angleTilt
-
-        #         if row.angleRot:
-        #             rot = row.angleRot
-        #         else:
-        #             rot = 0.0
-
-        #         if row.shiftX:
-        #             sx = row.shiftX
-        #         else:
-        #             sx = 0.0
-
-        #         if row.shiftY:
-        #             sy = row.shiftY
-        #         else:
-        #             sy = 0.0
-
-        #         offSets.append([-sy, -sx])
-        #         rotAngles.append([-rot, 0.0, 0.0])
-
-        #         zyz_angles = [tilt, rot, 0.0]
-        #         r_zyz      = R.from_euler('ZYZ', zyz_angles, degrees=True)
-        #         zxz_angles = r_zyz.as_euler('ZXZ', degrees=True)
-        #         tiltAngles.append(zxz_angles)
-
-        #     tiltAngles = np.vstack(tiltAngles)
-        #     offSets    = np.vstack(offSets)
         
         tiltAngles = np.array(tiltAngles) * np.pi / 180.0
         
